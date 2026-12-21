@@ -18,21 +18,25 @@ const ICONS_BY_VARIANT = {
   error: AlertOctagon,
 };
 
-function Toast() {
-  return (
-    <div className={`${styles.toast} ${styles.notice}`}>
-      <div className={styles.iconContainer}>
-        <Info size={24} />
+function Toast({ message, variant, hidden, hideToast }) {
+  const Icon = ICONS_BY_VARIANT[variant]
+
+  return <>
+    {!hidden && (
+      <div className={`${styles.toast} ${styles[variant]}`}>
+        <div className={styles.iconContainer}>
+          <Icon size={24} />
+        </div>
+        <p className={styles.content}>
+          {message}
+        </p>
+        <button className={styles.closeButton} onClick={hideToast}>
+          <X size={24} />
+          <VisuallyHidden>Dismiss message</VisuallyHidden>
+        </button>
       </div>
-      <p className={styles.content}>
-        16 photos have been uploaded
-      </p>
-      <button className={styles.closeButton}>
-        <X size={24} />
-        <VisuallyHidden>Dismiss message</VisuallyHidden>
-      </button>
-    </div>
-  );
+    )}
+  </>;
 }
 
 export default Toast;
